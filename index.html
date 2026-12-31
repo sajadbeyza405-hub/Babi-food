@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>منو دیجیتال بابی</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  color: white;
+  background:
+    linear-gradient(rgba(12,10,9,.87),rgba(12,10,9,.96)),
+    url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400')
+    center/cover fixed;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px 25px;
+  background: linear-gradient(135deg,#160d08,#351308);
+  border-bottom: 3px solid #ff9d00;
+}
+
+.logo {
+  font-size: 46px;
+  font-weight: 900;
+  color: #ffb000;
+  text-shadow: 0 3px 15px #ff5e00;
+}
+
+.subtitle {
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+.tagline {
+  color: #ffb000;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.search-box {
+  display: block;
+  width: 90%;
+  max-width: 500px;
+  margin: 22px auto;
+  padding: 14px 18px;
+  border: 1px solid #ff9d00;
+  border-radius: 15px;
+  background: #211a16;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box:focus {
+  box-shadow: 0 0 12px #ff9d00;
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: auto;
+  padding-bottom: 35px;
+}
+
+.category {
+  margin: 25px 0;
+}
+
+.category-title {
+  color: #ffb000;
+  font-size: 21px;
+  font-weight: 900;
+  border-right: 5px solid #ff4d00;
+  padding-right: 12px;
+  margin-bottom: 14px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.product {
+  background: linear-gradient(145deg,#29211c,#171311);
+  border: 1px solid #49301b;
+  border-radius: 14px;
+  padding: 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: .2s;
+}
+
+.product:hover {
+  border-color: #ff9d00;
+  transform: translateY(-2px);
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.product-price {
+  color: #ffb000;
+  font-weight: 900;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #ffb000;
+  font-size: 16px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  background: #130e0b;
+  border-top: 1px solid #ff9d00;
+  color: #ffb000;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.address {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #49301b;
+  color: white;
+}
+
+.address span {
+  color: #ffb000;
+}
+
+@media(max-width:450px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .logo {
+    font-size: 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍔 بابی</div>
+  <div class="subtitle">بابی فود | فست فود</div>
+  <div class="tagline">🔥 طعمی متفاوت، تجربه‌ای خوشمزه 🔥</div>
+</header>
+
+<input
+  type="text"
+  id="search"
+  class="search-box"
+  placeholder="🔍 جستجوی غذا یا دسته‌بندی..."
+>
+
+<main class="container" id="menu"></main>
+
+<footer>
+
+فست فود بابی
+
+  <div class="address">
+    📍 آدرس :
+    <br>
+    <span>
+      یافت آباد، میدان پژوتن،
+      خ بابایی، خ عبدالهی،
+      نبش کوچه لاله، پ ۱
+    </span>
+
+    <br><br>
+
+    📞 شماره تماس:
+    <span>09192226122</span>
+  </div>
+
+  <br>
+  BABI FOOD
+
+</footer>
+
+<script>
+
+// ===================================
+// محصولات و قیمت‌ها را اینجا وارد کن
+// ===================================
+
+const categories = [
+
+  {
+    title: "🍔 برگرها",
+    products: [
+      {name: "چیزبرگر مخصوص بابی", price: "۱۸۰,۰۰۰"},
+      {name: "دوبل برگر", price: "۲۲۰,۰۰۰"},
+      {name: "برگر کلاسیک", price: "۱۵۰,۰۰۰"}
+    ]
+  },
+
+  {
+    title: "🍕 پیتزاها",
+    products: [
+      {name: "پیتزا مخصوص", price: "۲۵۰,۰۰۰"},
+      {name: "پیتزا پپرونی", price: "۲۳۰,۰۰۰"}
+    ]
+  },
+
+  {
+    title: "🥪 ساندویچ‌ها",
+    products: [
+      {name: "ساندویچ ژامبون", price: "۱۴۰,۰۰۰"},
+      {name: "هات داگ", price: "۱۶۰,۰۰۰"}
+    ]
+  },
+{
+    title: "🍟 پیش‌غذاها",
+    products: [
+      {name: "سیب زمینی", price: "۹۰,۰۰۰"},
+      {name: "قارچ سوخاری", price: "۱۲۰,۰۰۰"}
+    ]
+  },
+
+  {
+    title: "🥤 نوشیدنی‌ها",
+    products: [
+      {name: "نوشابه", price: "۳۰,۰۰۰"},
+      {name: "دوغ", price: "۲۵,۰۰۰"}
+    ]
+  }
+
+];
+
+// ===================================
+// سیستم جستجو و نمایش محصولات
+// ===================================
+
+const menu = document.getElementById("menu");
+
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/[\s‌]+/g, "")
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک");
+}
+
+function showMenu(search = "") {
+
+  menu.innerHTML = "";
+
+  const query = normalize(search);
+
+  categories.forEach(category => {
+
+    const categoryMatch =
+      normalize(category.title).includes(query);
+
+    const filtered = categoryMatch
+      ? category.products
+      : category.products.filter(product =>
+          normalize(product.name).includes(query)
+        );
+
+    if (filtered.length === 0) return;
+
+    const section = document.createElement("section");
+    section.className = "category";
+
+    const title = document.createElement("h2");
+    title.className = "category-title";
+    title.textContent = category.title;
+
+    const products = document.createElement("div");
+    products.className = "products";
+
+    filtered.forEach(product => {
+
+      const card = document.createElement("div");
+      card.className = "product";
+
+      const name = document.createElement("span");
+      name.className = "product-name";
+      name.textContent = product.name;
+
+      const price = document.createElement("span");
+      price.className = "product-price";
+      price.textContent = product.price + " تومان";
+
+      card.append(name,price);
+      products.appendChild(card);
+
+    });
+
+    section.append(title,products);
+    menu.appendChild(section);
+
+  });
+
+  if (!menu.children.length) {
+    menu.innerHTML =
+      '<div class="empty">😕 محصولی پیدا نشد!</div>';
+  }
+}
+
+// نمایش تمام محصولات هنگام ورود
+showMenu();
+
+// جستجوی زنده
+document.getElementById("search")
+.addEventListener("input", function() {
+  showMenu(this.value);
+});
+
+</script>
+
+</body>
+</html>
